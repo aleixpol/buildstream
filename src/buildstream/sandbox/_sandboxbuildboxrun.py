@@ -131,7 +131,11 @@ class SandboxBuildBoxRun(SandboxREAPI):
             ]
 
             if self.re_remote:
-                buildbox_command.append("--instance={}".format(self.re_remote.local_cas_instance_name))
+                spec = context.remote_execution_specs
+                if spec.exec_spec or context.remote_cache_spec:
+                    buildbox_command.append("--instance={}".format(self.re_remote.local_cas_instance_name))
+                elif config.remote_apis_socket_path:
+                    buildbox_command.append("--nested-instance={}".format(self.re_remote.local_cas_instance_name))
             if config.remote_apis_socket_action_cache_enable_update:
                 buildbox_command.append("--nested-ac-enable-update")
 
